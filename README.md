@@ -2,19 +2,19 @@
 
 > **Warning: This is an experimental hack. It is unreliable and should not be used for anything beyond testing or curiosity. If you need to build AI agents, use the [Anthropic API](https://docs.anthropic.com/en/docs/initial-setup) directly with [Pydantic AI's built-in AnthropicModel](https://ai.pydantic.dev/models/anthropic/).**
 
-A Pydantic AI model adapter that routes requests through Claude Code CLI instead of the Anthropic API. It lets Max subscribers experiment with Pydantic AI's agent framework without API costs — but with significant reliability trade-offs.
+A Pydantic AI model adapter that routes requests through Claude Code CLI instead of the Anthropic API. It lets Max subscribers experiment with Pydantic AI's agent framework without API costs - but with significant reliability trade-offs.
 
 ## Why You Probably Shouldn't Use This
 
 This adapter works by shelling out to the Claude Code CLI as a subprocess and parsing text responses. This is fundamentally fragile:
 
-- **Tool calling is fake** — Claude is instructed to output `TOOL_CALL: name({args})` as text, then the adapter parses it. This breaks regularly.
-- **Structured output is unreliable** — JSON extraction from free-text CLI output fails often. Expect retries.
-- **Each request takes 2-10 seconds** — subprocess overhead makes multi-step agents painfully slow.
-- **No concurrent requests** — one request at a time, sequentially.
-- **CLI behavior changes without warning** — Claude Code CLI updates can (and do) break this adapter.
-- **Image/vision support is fragile** — requires stream-json stdin/stdout dance that's easy to break.
-- **No streaming, no token counting** — you get none of the API niceties.
+- **Tool calling is fake** - Claude is instructed to output `TOOL_CALL: name({args})` as text, then the adapter parses it. This breaks regularly.
+- **Structured output is unreliable** - JSON extraction from free-text CLI output fails often. Expect retries.
+- **Each request takes 2-10 seconds** - subprocess overhead makes multi-step agents painfully slow.
+- **No concurrent requests** - one request at a time, sequentially.
+- **CLI behavior changes without warning** - Claude Code CLI updates can (and do) break this adapter.
+- **Image/vision support is fragile** - requires stream-json stdin/stdout dance that's easy to break.
+- **No streaming, no token counting** - you get none of the API niceties.
 
 **Use the Anthropic API instead.** It's faster, reliable, has native tool calling, structured output, streaming, and costs a few dollars for most use cases.
 
@@ -96,8 +96,12 @@ uv run ruff check src/ tests/
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
 
 ---
 
 **Disclaimer**: Unofficial adapter, not affiliated with Anthropic. Use in accordance with Claude's [Terms of Service](https://www.anthropic.com/legal/consumer-terms).
+
+---
+
+<img src=".github/mark.svg" height="15" alt=""> built by [bogdanov.wtf](https://bogdanov.wtf)
